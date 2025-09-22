@@ -1,0 +1,421 @@
+[gd_scene load_steps=26 format=3 uid="uid://b81iegf4n24f0"]
+
+[ext_resource type="Script" path="res://scenes/main/main.gd" id="1_wgmnh"]
+[ext_resource type="Script" path="res://scenes/main/customization_preview.gd" id="3_sd8p4"]
+[ext_resource type="Script" path="res://scenes/main/drop_container.gd" id="4_lwcsq"]
+[ext_resource type="PackedScene" uid="uid://ddugpqvkkvwu3" path="res://assets/maps/map_01_sand.tscn" id="4_mc6g6"]
+[ext_resource type="Material" uid="uid://dpw3ex3s8sx35" path="res://assets/materials/base_color.tres" id="4_tnj0e"]
+[ext_resource type="Script" path="res://scenes/main/timer_screen.gd" id="6_5exuq"]
+[ext_resource type="PackedScene" uid="uid://orulu7re1cci" path="res://scenes/character editor/base_character.tscn" id="6_7quia"]
+[ext_resource type="StyleBox" uid="uid://l31k2th7yqcc" path="res://scenes/home/resource/focused.tres" id="6_e53lw"]
+[ext_resource type="StyleBox" uid="uid://8nuhq0qyxomo" path="res://scenes/home/resource/hover.tres" id="7_xy5xl"]
+[ext_resource type="StyleBox" uid="uid://dnkjhouhcqiet" path="res://scenes/home/resource/pressed.tres" id="8_uinaq"]
+[ext_resource type="StyleBox" uid="uid://28mxp8c38jpi" path="res://scenes/home/resource/button.tres" id="9_ckngj"]
+[ext_resource type="Environment" uid="uid://5a7u7cnine75" path="res://assets/others/skybox/sky/newSky/world.tres" id="10_der7h"]
+[ext_resource type="PackedScene" uid="uid://bgcfam7qvvqaq" path="res://assets/others/objects/weapon_shop/weapon_shop.tscn" id="13_ve4cb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vq81h"]
+font_size = 30
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5dlj6"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0, 0, 0, 0.5)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_5gfy4"]
+font_size = 60
+
+[sub_resource type="Gradient" id="Gradient_37uih"]
+offsets = PackedFloat32Array(0, 0.155844, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.343861, 0.343861, 0.343861, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7pw57"]
+gradient = SubResource("Gradient_37uih")
+fill_from = Vector2(0.0275229, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hprmq"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_esagx"]
+viewport_path = NodePath("customization_preview/control/HBoxContainer/PanelContainer/Sprite2D/SubViewport")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0858s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kg6cv"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ihg0c"]
+particles_animation = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = true
+
+[sub_resource type="Gradient" id="Gradient_04hgi"]
+offsets = PackedFloat32Array(0, 0.993506, 1)
+colors = PackedColorArray(0.0925106, 0.0925106, 0.0925106, 1, 0.193892, 0.193892, 0.193892, 1, 0.203125, 0.203125, 0.203125, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_106ut"]
+gradient = SubResource("Gradient_04hgi")
+fill_from = Vector2(1, 1)
+
+[node name="main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wgmnh")
+
+[node name="Disconnected_Panel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -235.5
+offset_top = -51.0
+offset_right = 235.5
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="disconnected_label" type="Label" parent="Disconnected_Panel"]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Disconnected to server..."
+label_settings = SubResource("LabelSettings_vq81h")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="timer_screen" type="CanvasLayer" parent="."]
+script = ExtResource("6_5exuq")
+
+[node name="Control" type="Control" parent="timer_screen"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="timer_screen/Control"]
+custom_minimum_size = Vector2(200, 85)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.021
+anchor_right = 0.5
+anchor_bottom = 0.021
+offset_left = -100.0
+offset_top = 0.319998
+offset_right = 100.0
+offset_bottom = 85.32
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5dlj6")
+
+[node name="timer_disp" type="Label" parent="timer_screen/Control/PanelContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+mouse_filter = 1
+text = "00:00"
+label_settings = SubResource("LabelSettings_5gfy4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="gameplay_cd" type="Timer" parent="timer_screen/Control"]
+unique_name_in_owner = true
+
+[node name="customization_preview" type="CanvasLayer" parent="."]
+script = ExtResource("3_sd8p4")
+material_base_color = ExtResource("4_tnj0e")
+
+[node name="control" type="Control" parent="customization_preview"]
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+mouse_filter = 1
+
+[node name="TextureRect" type="TextureRect" parent="customization_preview/control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_7pw57")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="customization_preview/control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -785
+
+[node name="PanelContainer" type="PanelContainer" parent="customization_preview/control/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_hprmq")
+
+[node name="Sprite2D" type="NinePatchRect" parent="customization_preview/control/HBoxContainer/PanelContainer"]
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+texture = SubResource("ViewportTexture_esagx")
+
+[node name="SubViewport" type="SubViewport" parent="customization_preview/control/HBoxContainer/PanelContainer/Sprite2D"]
+
+[node name="baseCharacter" parent="customization_preview/control/HBoxContainer/PanelContainer/Sprite2D/SubViewport" instance=ExtResource("6_7quia")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -178977, 0, 0)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="customization_preview/control/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="customization_preview/control/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HSplitContainer2" type="HSplitContainer" parent="customization_preview/control/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="customization_preview/control/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 30
+text = "Character Color"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="customization_preview/control/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+theme_override_styles/separator = SubResource("StyleBoxFlat_0858s")
+
+[node name="colorPicker" type="ColorPickerButton" parent="customization_preview/control/HBoxContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(1, 1, 1, 1)
+
+[node name="HSplitContainer" type="HSplitContainer" parent="customization_preview/control/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="IGN" type="LineEdit" parent="customization_preview/control/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 35
+placeholder_text = "Player Name"
+caret_blink = true
+
+[node name="HSeparator" type="HSeparator" parent="customization_preview/control/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 100
+theme_override_styles/separator = SubResource("StyleBoxFlat_kg6cv")
+
+[node name="save" type="Button" parent="customization_preview/control/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 50
+theme_override_styles/focus = ExtResource("6_e53lw")
+theme_override_styles/hover = ExtResource("7_xy5xl")
+theme_override_styles/pressed = ExtResource("8_uinaq")
+theme_override_styles/normal = ExtResource("9_ckngj")
+text = "Save"
+
+[node name="screen" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+
+[node name="TextureRect" type="TextureRect" parent="screen"]
+material = SubResource("CanvasItemMaterial_ihg0c")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_106ut")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="screen"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -405.5
+offset_top = -140.0
+offset_right = 405.5
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 25
+
+[node name="HBoxContainer" type="HBoxContainer" parent="screen/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="domain" type="LineEdit" parent="screen/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 35
+text = "192.168.254.131"
+placeholder_text = "IPaddress"
+caret_blink = true
+
+[node name="port" type="LineEdit" parent="screen/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 35
+text = "5673"
+placeholder_text = "port"
+virtual_keyboard_type = 2
+caret_blink = true
+
+[node name="confirm" type="Button" parent="screen/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 35
+theme_override_styles/focus = ExtResource("6_e53lw")
+theme_override_styles/hover = ExtResource("7_xy5xl")
+theme_override_styles/pressed = ExtResource("8_uinaq")
+theme_override_styles/normal = ExtResource("9_ckngj")
+text = "Connect to Server"
+
+[node name="MarginContainer" type="ScrollContainer" parent="screen"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -394.0
+offset_top = -371.0
+offset_right = 395.0
+offset_bottom = 43.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="log" type="RichTextLabel" parent="screen/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+fit_content = true
+
+[node name="worldNode" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="worldNode"]
+environment = ExtResource("10_der7h")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="worldNode"]
+transform = Transform3D(-0.898133, -0.439718, -0.00222954, 0.0121155, -0.0298139, 0.999482, -0.439557, 0.897641, 0.0321042, 0, 13.5735, 0)
+shadow_enabled = true
+
+[node name="player_containers" type="Node3D" parent="worldNode"]
+unique_name_in_owner = true
+
+[node name="spawn_points" type="Node3D" parent="worldNode"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.7103)
+
+[node name="sp1" type="Marker3D" parent="worldNode/spawn_points"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.4162, 6.40518, -29.8699)
+
+[node name="sp2" type="Marker3D" parent="worldNode/spawn_points"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.7662, 5.64052, -25.0994)
+
+[node name="sp3" type="Marker3D" parent="worldNode/spawn_points"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.0462, 9.17697, -17.9811)
+
+[node name="sp4" type="Marker3D" parent="worldNode/spawn_points"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.7692, 2.8446, 11.5148)
+
+[node name="sp5" type="Marker3D" parent="worldNode/spawn_points"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.70684, 4.75945, 0.199487)
+
+[node name="sp6" type="Marker3D" parent="worldNode/spawn_points"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.6917, 7.42607, -23.1937)
+
+[node name="sp7" type="Marker3D" parent="worldNode/spawn_points"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.9405, 6.99677, 10.859)
+
+[node name="sp8" type="Marker3D" parent="worldNode/spawn_points"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.84901, 12.8103, -8.07732)
+
+[node name="sp9" type="Marker3D" parent="worldNode/spawn_points"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4594, 14.7792, 0.130881)
+
+[node name="sp10" type="Marker3D" parent="worldNode/spawn_points"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.285, 10.8647, 7.57726)
+
+[node name="weapon_spawn_point" type="Node3D" parent="worldNode"]
+unique_name_in_owner = true
+
+[node name="weapon_sp1" type="Marker3D" parent="worldNode/weapon_spawn_point"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.04825, 0.70638, -24.2714)
+
+[node name="weapon_sp2" type="Marker3D" parent="worldNode/weapon_spawn_point"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.98918, 0.138892, 24.2523)
+
+[node name="map01-sand" parent="worldNode" instance=ExtResource("4_mc6g6")]
+
+[node name="weapon_container" type="Node3D" parent="."]
+
+[node name="drop_container" type="Node3D" parent="weapon_container"]
+unique_name_in_owner = true
+script = ExtResource("4_lwcsq")
+
+[node name="shop_container" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.00249, 0, 0)
+
+[node name="weapon_shop1" parent="shop_container" instance=ExtResource("13_ve4cb")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, -0.838, 26.039)
+
+[node name="weapon_shop2" parent="shop_container" instance=ExtResource("13_ve4cb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.838, -26.039)
+
+[connection signal="pressed" from="customization_preview/control/HBoxContainer/VBoxContainer/save" to="customization_preview" method="_on_save_pressed"]
+[connection signal="pressed" from="screen/VBoxContainer/confirm" to="." method="_on_confirm_pressed"]

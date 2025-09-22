@@ -1,0 +1,92 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=23 format=3 uid="uid://c0f5hdgd25nsr"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ehq8v"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_qqkmo"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_4eara"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_86v3v"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7c55g"]
+advance_mode = 2
+advance_condition = &"rifle_ads"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ibnko"]
+advance_mode = 2
+advance_condition = &"rifle_hipfire"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_iadno"]
+states/ads/node = SubResource("AnimationNodeStateMachine_qqkmo")
+states/ads/position = Vector2(504, 243)
+states/hip_fire/node = SubResource("AnimationNodeStateMachine_4eara")
+states/hip_fire/position = Vector2(504, 135)
+transitions = ["Start", "hip_fire", SubResource("AnimationNodeStateMachineTransition_86v3v"), "hip_fire", "ads", SubResource("AnimationNodeStateMachineTransition_7c55g"), "ads", "hip_fire", SubResource("AnimationNodeStateMachineTransition_ibnko")]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_lq0h3"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_wg2lq"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_soljt"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rfbu5"]
+advance_mode = 2
+advance_condition = &"rifle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lf1m7"]
+advance_mode = 2
+advance_condition = &"no_weapon"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4cm1k"]
+advance_mode = 2
+advance_condition = &"smg"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ro3ns"]
+advance_mode = 2
+advance_condition = &"rifle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_36fdg"]
+advance_mode = 2
+advance_condition = &"sniper"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_n4m4l"]
+advance_mode = 2
+advance_condition = &"smg"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f4rib"]
+advance_mode = 2
+advance_condition = &"sniper"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7ocev"]
+advance_mode = 2
+advance_condition = &"no_weapon"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v7r4m"]
+advance_mode = 2
+advance_condition = &"smg"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wph5x"]
+advance_mode = 2
+advance_condition = &"no_weapon"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_r4o47"]
+advance_mode = 2
+advance_condition = &"sniper"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xmtg1"]
+advance_mode = 2
+advance_condition = &"rifle"
+
+[resource]
+states/no_weapon/node = SubResource("AnimationNodeStateMachine_ehq8v")
+states/no_weapon/position = Vector2(353, 100)
+states/rifle/node = SubResource("AnimationNodeStateMachine_iadno")
+states/rifle/position = Vector2(497, 3)
+states/smg/node = SubResource("AnimationNodeStateMachine_lq0h3")
+states/smg/position = Vector2(621, 100)
+states/sniper/node = SubResource("AnimationNodeStateMachine_wg2lq")
+states/sniper/position = Vector2(497, 257)
+transitions = ["Start", "no_weapon", SubResource("AnimationNodeStateMachineTransition_soljt"), "no_weapon", "rifle", SubResource("AnimationNodeStateMachineTransition_rfbu5"), "rifle", "no_weapon", SubResource("AnimationNodeStateMachineTransition_lf1m7"), "rifle", "smg", SubResource("AnimationNodeStateMachineTransition_4cm1k"), "smg", "rifle", SubResource("AnimationNodeStateMachineTransition_ro3ns"), "smg", "sniper", SubResource("AnimationNodeStateMachineTransition_36fdg"), "sniper", "smg", SubResource("AnimationNodeStateMachineTransition_n4m4l"), "no_weapon", "sniper", SubResource("AnimationNodeStateMachineTransition_f4rib"), "sniper", "no_weapon", SubResource("AnimationNodeStateMachineTransition_7ocev"), "no_weapon", "smg", SubResource("AnimationNodeStateMachineTransition_v7r4m"), "smg", "no_weapon", SubResource("AnimationNodeStateMachineTransition_wph5x"), "rifle", "sniper", SubResource("AnimationNodeStateMachineTransition_r4o47"), "sniper", "rifle", SubResource("AnimationNodeStateMachineTransition_xmtg1")]
+graph_offset = Vector2(-58, -71)

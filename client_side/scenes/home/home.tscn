@@ -1,0 +1,120 @@
+[gd_scene load_steps=10 format=3 uid="uid://dcrbmn315h73c"]
+
+[ext_resource type="Script" path="res://scenes/home/home.gd" id="1_r7rie"]
+[ext_resource type="StyleBox" uid="uid://l31k2th7yqcc" path="res://scenes/home/resource/focused.tres" id="2_0k3ni"]
+[ext_resource type="StyleBox" uid="uid://8nuhq0qyxomo" path="res://scenes/home/resource/hover.tres" id="2_3850q"]
+[ext_resource type="StyleBox" uid="uid://28mxp8c38jpi" path="res://scenes/home/resource/button.tres" id="2_p7co0"]
+[ext_resource type="Texture2D" uid="uid://beccuo16u7h1o" path="res://assets/others/img/unitHead-Logo.png" id="2_txeje"]
+[ext_resource type="StyleBox" uid="uid://dnkjhouhcqiet" path="res://scenes/home/resource/pressed.tres" id="4_q7dut"]
+
+[sub_resource type="Gradient" id="Gradient_04hgi"]
+offsets = PackedFloat32Array(0, 0.993506, 1)
+colors = PackedColorArray(0.0925106, 0.0925106, 0.0925106, 1, 0.193892, 0.193892, 0.193892, 1, 0.203125, 0.203125, 0.203125, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_q1vxa"]
+gradient = SubResource("Gradient_04hgi")
+fill_from = Vector2(1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_q1s6d"]
+font_color = Color(0.15625, 0.15625, 0.15625, 1)
+
+[node name="home" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r7rie")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_q1vxa")
+
+[node name="logo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -553.0
+offset_top = -22.0
+offset_right = 553.0
+offset_bottom = 660.0
+grow_horizontal = 2
+texture = ExtResource("2_txeje")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="windows" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(315, 254)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.714815
+anchor_right = 0.5
+anchor_bottom = 0.714815
+offset_left = -157.5
+offset_top = -127.0
+offset_right = 157.5
+offset_bottom = 127.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+metadata/_edit_use_anchors_ = true
+
+[node name="solo" type="Button" parent="windows"]
+visible = false
+custom_minimum_size = Vector2(354, 89)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+theme_override_styles/focus = ExtResource("2_0k3ni")
+theme_override_styles/hover = ExtResource("2_3850q")
+theme_override_styles/pressed = ExtResource("4_q7dut")
+theme_override_styles/normal = ExtResource("2_p7co0")
+text = "SOLO"
+
+[node name="play" type="Button" parent="windows"]
+custom_minimum_size = Vector2(354, 89)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 40
+theme_override_styles/focus = ExtResource("2_0k3ni")
+theme_override_styles/hover = ExtResource("2_3850q")
+theme_override_styles/pressed = ExtResource("4_q7dut")
+theme_override_styles/normal = ExtResource("2_p7co0")
+text = "MULTIPLAYER"
+
+[node name="exit" type="Button" parent="windows"]
+custom_minimum_size = Vector2(354, 89)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 50
+theme_override_styles/focus = ExtResource("2_0k3ni")
+theme_override_styles/hover = ExtResource("2_3850q")
+theme_override_styles/pressed = ExtResource("4_q7dut")
+theme_override_styles/normal = ExtResource("2_p7co0")
+text = "EXIT"
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Mogato"
+label_settings = SubResource("LabelSettings_q1s6d")
+
+[connection signal="pressed" from="windows/solo" to="." method="_on_solo_pressed"]
+[connection signal="pressed" from="windows/play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="windows/exit" to="." method="_on_exit_pressed"]

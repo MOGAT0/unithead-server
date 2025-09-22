@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c2sne1shdfacn"]
+
+[ext_resource type="Script" path="res://entities/child weapon/smg.gd" id="1_18rde"]
+
+[node name="smg" type="Node"]
+script = ExtResource("1_18rde")

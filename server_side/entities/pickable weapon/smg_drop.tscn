@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://b0ugdqe5aoaek"]
+
+[ext_resource type="Script" path="res://entities/pickable weapon/smg_drop.gd" id="1_3bd04"]
+
+[node name="smg_drop" type="Label"]
+script = ExtResource("1_3bd04")

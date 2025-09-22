@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://bbhhq85csmn05"]
+
+[ext_resource type="Material" uid="uid://crgyqjv2irfqg" path="res://assets/others/particle/muzle flash/muzle_flash_particle.tres" id="1_0fbsk"]
+[ext_resource type="QuadMesh" uid="uid://bqnil3jdkdoov" path="res://assets/others/particle/muzle flash/texture.tres" id="2_eqjlq"]
+
+[node name="muzle_flash" type="GPUParticles3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.13219, 0.487335)
+amount = 1
+lifetime = 0.1
+explosiveness = 1.0
+randomness = 1.0
+local_coords = true
+process_material = ExtResource("1_0fbsk")
+draw_pass_1 = ExtResource("2_eqjlq")

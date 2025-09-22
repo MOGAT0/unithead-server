@@ -1,0 +1,60 @@
+[gd_scene load_steps=8 format=3 uid="uid://bvxef1prrldjp"]
+
+[ext_resource type="PackedScene" uid="uid://cdqcc7eu6e2er" path="res://assets/weapons/smg/gun model/smg.fbx" id="1_5cnjl"]
+[ext_resource type="Script" path="res://assets/weapons/smg/smg.gd" id="2_x5sdl"]
+[ext_resource type="PackedScene" uid="uid://bbhhq85csmn05" path="res://assets/others/particle/muzle flash/muzle_flash.tscn" id="3_v87qo"]
+[ext_resource type="AudioStream" uid="uid://daycg5d7m4pwh" path="res://assets/sounds/Rifle_fire.wav" id="4_ab6x2"]
+[ext_resource type="PackedScene" uid="uid://w452s77r3bjk" path="res://assets/others/particle/bullets/bullet_particle.tscn" id="5_uoail"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_kxxok"]
+random_pitch = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("4_ab6x2")
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_mavyw"]
+properties/0/path = NodePath("firingFx:playing")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("laser:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="smg" instance=ExtResource("1_5cnjl")]
+transform = Transform3D(-5.68248e-08, -1.3, 0, 1.3, -5.68248e-08, 0, 0, 0, 1.3, 0, 0.975962, 0.207652)
+script = ExtResource("2_x5sdl")
+
+[node name="smg" parent="." index="0"]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0.00225626, 0, 0.0288379)
+
+[node name="muzle_flash" parent="." index="1" instance=ExtResource("3_v87qo")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.62535, 0.00119862, 0.308613)
+emitting = false
+
+[node name="firingFx" type="AudioStreamPlayer3D" parent="." index="2"]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_kxxok")
+pitch_scale = 2.5
+
+[node name="reloadFx" type="AudioStreamPlayer3D" parent="." index="3"]
+unique_name_in_owner = true
+
+[node name="equip&dropFx" type="AudioStreamPlayer3D" parent="." index="4"]
+unique_name_in_owner = true
+
+[node name="firing_cdfx" type="Timer" parent="." index="5"]
+unique_name_in_owner = true
+wait_time = 0.1
+one_shot = true
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." index="6"]
+replication_config = SubResource("SceneReplicationConfig_mavyw")
+
+[node name="bullet_particle" parent="." index="7" instance=ExtResource("5_uoail")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.62535, 0.00119862, 0.308613)
+visible = false
+
+[node name="laser" type="RayCast3D" parent="." index="8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.62535, 0.00119862, 0.308613)
+target_position = Vector3(0, 0, -1000)
+collision_mask = 3

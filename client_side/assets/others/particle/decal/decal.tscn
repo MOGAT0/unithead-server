@@ -1,0 +1,196 @@
+[gd_scene load_steps=27 format=3 uid="uid://eevoc63tdww4"]
+
+[ext_resource type="Texture2D" uid="uid://dbfycshbpp0m8" path="res://assets/others/img/circle_05.png" id="1_6ef7m"]
+[ext_resource type="Script" path="res://assets/others/particle/decal/decal.gd" id="1_rxep2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ixcq5"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_6ef7m")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_p5t6l"]
+_data = [Vector2(0.0144928, 0), 0.0, 0.901693, 0, 0, Vector2(0.478261, 0.32967), 0.0421243, 0.0421243, 0, 0, Vector2(1, 0), -0.805632, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_32ybp"]
+curve = SubResource("Curve_p5t6l")
+
+[sub_resource type="Curve" id="Curve_g8otb"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.5654, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_jl600"]
+curve = SubResource("Curve_g8otb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_foy2k"]
+emission_shape = 1
+emission_sphere_radius = 0.4
+spread = 180.0
+initial_velocity_min = 0.5
+initial_velocity_max = 2.0
+gravity = Vector3(0, 0, 0)
+scale_min = 2.0
+scale_max = 3.0
+scale_curve = SubResource("CurveTexture_jl600")
+color = Color(0, 0, 0, 1)
+alpha_curve = SubResource("CurveTexture_32ybp")
+
+[sub_resource type="QuadMesh" id="QuadMesh_v0v0b"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ka6u0"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_6ef7m")
+
+[sub_resource type="Curve" id="Curve_35bs0"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_hnxtq"]
+max_value = 5.0
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, 5), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_ytiys"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_d4uf0"]
+curve_x = SubResource("Curve_35bs0")
+curve_y = SubResource("Curve_hnxtq")
+curve_z = SubResource("Curve_ytiys")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_08msk"]
+particle_flag_align_y = true
+emission_shape = 1
+emission_sphere_radius = 0.2
+spread = 180.0
+initial_velocity_min = 20.0
+initial_velocity_max = 25.0
+gravity = Vector3(0, -20, 0)
+scale_min = 0.15
+scale_max = 0.5
+scale_curve = SubResource("CurveXYZTexture_d4uf0")
+color = Color(1, 0.510844, 0, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_pip6l"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r7e8d"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_6ef7m")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_a10mh"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_5egyp"]
+curve = SubResource("Curve_a10mh")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_numkh"]
+gravity = Vector3(0, 0, 0)
+scale_min = 6.0
+scale_max = 6.0
+scale_curve = SubResource("CurveTexture_5egyp")
+color = Color(2.5, 1, 0.5, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_cxpuu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dw4kr"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_6ef7m")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_pdmkv"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_77njy"]
+curve = SubResource("Curve_pdmkv")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5jdqh"]
+lifetime_randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 0.4
+initial_velocity_min = 0.5
+initial_velocity_max = 2.0
+gravity = Vector3(0, -2, 0)
+scale_min = 0.75
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_77njy")
+color = Color(2.5, 1, 0.5, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_xrjqe"]
+
+[node name="decal" type="Node3D"]
+script = ExtResource("1_rxep2")
+
+[node name="smoke" type="GPUParticles3D" parent="."]
+unique_name_in_owner = true
+material_override = SubResource("StandardMaterial3D_ixcq5")
+emitting = false
+amount = 10
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_foy2k")
+draw_pass_1 = SubResource("QuadMesh_v0v0b")
+
+[node name="sparks" type="GPUParticles3D" parent="."]
+unique_name_in_owner = true
+material_override = SubResource("StandardMaterial3D_ka6u0")
+emitting = false
+amount = 20
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 64
+process_material = SubResource("ParticleProcessMaterial_08msk")
+draw_pass_1 = SubResource("QuadMesh_pip6l")
+
+[node name="flash" type="GPUParticles3D" parent="."]
+unique_name_in_owner = true
+material_override = SubResource("StandardMaterial3D_r7e8d")
+emitting = false
+amount = 1
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_numkh")
+draw_pass_1 = SubResource("QuadMesh_cxpuu")
+
+[node name="fire" type="GPUParticles3D" parent="."]
+unique_name_in_owner = true
+material_override = SubResource("StandardMaterial3D_dw4kr")
+emitting = false
+amount = 13
+lifetime = 0.55
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_5jdqh")
+draw_pass_1 = SubResource("QuadMesh_xrjqe")

@@ -1,0 +1,39 @@
+[gd_scene load_steps=8 format=3 uid="uid://b7fiiidjl8q82"]
+
+[ext_resource type="Material" uid="uid://118bp1oavo6k" path="res://assets/materials/ambient_color.tres" id="1_g0q7f"]
+
+[sub_resource type="Curve" id="Curve_l7oum"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_s23ns"]
+curve = SubResource("Curve_l7oum")
+
+[sub_resource type="Curve" id="Curve_5u7n7"]
+max_value = 3.0
+_data = [Vector2(0, 0.593407), 0.0, 0.0, 0, 0, Vector2(1, 2.14286), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_kg8k7"]
+curve = SubResource("Curve_5u7n7")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xcw20"]
+gravity = Vector3(0, -5, 0)
+scale_curve = SubResource("CurveTexture_s23ns")
+scale_over_velocity_curve = SubResource("CurveTexture_kg8k7")
+
+[sub_resource type="SphereMesh" id="SphereMesh_gksxy"]
+material = ExtResource("1_g0q7f")
+height = 0.1
+is_hemisphere = true
+
+[node name="blaster" type="GPUParticles3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0355127, 0)
+cast_shadow = 0
+amount = 100
+lifetime = 0.5
+fixed_fps = 60
+collision_base_size = 10.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_xcw20")
+draw_pass_1 = SubResource("SphereMesh_gksxy")

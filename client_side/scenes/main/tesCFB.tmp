@@ -1,0 +1,91 @@
+[gd_scene load_steps=11 format=3 uid="uid://b81iegf4n24f0"]
+
+[ext_resource type="PackedScene" uid="uid://clstgye7taxfg" path="res://assets/character/robo/tscn/player.tscn" id="1_f27n2"]
+[ext_resource type="Texture2D" uid="uid://dn6txykpbee8q" path="res://assets/grid/texture_03.png" id="2_o244t"]
+[ext_resource type="PackedScene" uid="uid://crvnp7nxcf7du" path="res://items/gun drop/ar/ar_drop.tscn" id="3_ax21v"]
+[ext_resource type="PackedScene" uid="uid://bxeuvemmhb8kc" path="res://items/gun drop/smg/smg_drop.tscn" id="4_wkndr"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2lnvw"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_23n75"]
+sky_material = SubResource("ProceduralSkyMaterial_2lnvw")
+
+[sub_resource type="Environment" id="Environment_48v2y"]
+background_mode = 2
+sky = SubResource("Sky_23n75")
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jau2g"]
+albedo_texture = ExtResource("2_o244t")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+uv2_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_5yeup"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_2153t"]
+viewport_path = NodePath("cctv/MeshInstance3D/SubViewport")
+
+[node name="Testworld" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_48v2y")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.898133, -0.439718, -0.00222965, 0.0121155, -0.0298139, 0.999482, -0.439557, 0.897641, 0.0321042, 0, 13.5735, 0)
+shadow_enabled = true
+
+[node name="player" parent="." instance=ExtResource("1_f27n2")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 5.15256, -4)
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+material_override = SubResource("StandardMaterial3D_jau2g")
+use_collision = true
+collision_layer = 15
+collision_mask = 15
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.598283, 0)
+size = Vector3(100, 1, 100)
+
+[node name="CSGTorus3D" type="CSGTorus3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -0.0050379, 2.26661, 45.0062)
+inner_radius = 0.069
+outer_radius = 0.181
+sides = 18
+ring_sides = 16
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.58369, 3.30223, 6.01345)
+size = Vector3(2.85559, 6.94232, 3.19531)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2563, 3.21881, 14.6675)
+size = Vector3(6.45844, 6.94232, 1)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2563, 3.21881, -9.07355)
+size = Vector3(6.45844, 6.94232, 1)
+
+[node name="cctv" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="cctv"]
+transform = Transform3D(2, 0, 0, 0, 4.225, 0, 0, 0, 5.155, 38.868, 1.62044, 0)
+mesh = SubResource("BoxMesh_5yeup")
+
+[node name="SubViewport" type="SubViewport" parent="cctv/MeshInstance3D"]
+
+[node name="Camera3D" type="Camera3D" parent="cctv/MeshInstance3D/SubViewport"]
+transform = Transform3D(-0.1034, 0, 0.99464, 0, 1, 0, -0.99464, 0, -0.1034, 37.4206, 1.60122, 0)
+
+[node name="Sprite3D" type="Sprite3D" parent="cctv/MeshInstance3D"]
+transform = Transform3D(-5.90718e-09, 0, 1, 0, 0.123287, 0, -0.13514, 0, -4.37114e-08, -0.57004, 0, 0)
+texture = SubResource("ViewportTexture_2153t")
+
+[node name="Ar_Drop" parent="." instance=ExtResource("3_ax21v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.13252, 1.53173)
+
+[node name="Smg_Drop" parent="." instance=ExtResource("4_wkndr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1056, 2.23163, 1.44965)

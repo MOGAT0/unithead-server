@@ -1,0 +1,241 @@
+[gd_scene load_steps=7 format=3 uid="uid://bvn83ugxrktti"]
+
+[ext_resource type="Script" path="res://main/main.gd" id="1_bdvnt"]
+[ext_resource type="Script" path="res://main/customization_preview.gd" id="2_0b4oc"]
+[ext_resource type="Script" path="res://main/drop_container.gd" id="2_sp56n"]
+[ext_resource type="Script" path="res://main/timer_screen.gd" id="3_by073"]
+
+[sub_resource type="Gradient" id="Gradient_23itj"]
+colors = PackedColorArray(0.445691, 0.445691, 0.445691, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_oadjk"]
+gradient = SubResource("Gradient_23itj")
+fill_from = Vector2(0, 1)
+
+[node name="main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_bdvnt")
+
+[node name="design" type="TextureRect" parent="."]
+z_index = -10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_oadjk")
+
+[node name="customization_preview" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("2_0b4oc")
+
+[node name="timer_screen" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("3_by073")
+
+[node name="screen" type="CanvasLayer" parent="."]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="screen"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -117.0
+offset_right = 240.0
+offset_bottom = 117.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="screen/VBoxContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+
+[node name="port" type="LineEdit" parent="screen/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "5673"
+placeholder_text = "port"
+virtual_keyboard_type = 2
+
+[node name="Label" type="Label" parent="screen/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_vertical = 1
+text = "Max Players:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="max_player" type="SpinBox" parent="screen/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 10.0
+value = 10.0
+alignment = 1
+
+[node name="Label2" type="Label" parent="screen/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(78, 0)
+layout_mode = 2
+size_flags_vertical = 1
+text = "Max Kills"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="max_kills" type="SpinBox" parent="screen/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 10.0
+value = 10.0
+alignment = 1
+
+[node name="confirm" type="Button" parent="screen/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "host"
+
+[node name="reload" type="Button" parent="screen/VBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+text = "Reload Server"
+
+[node name="HSeparator" type="HSeparator" parent="screen/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="spawn_gun" type="Button" parent="screen/VBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+text = "spawn weapons (Debug)"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.216309
+anchor_bottom = 0.216309
+offset_top = -11.823
+offset_right = 210.0
+offset_bottom = 11.177
+grow_vertical = 2
+text = "Player Names"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="worldNode" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -159.5
+offset_right = 208.0
+offset_bottom = 159.5
+grow_vertical = 2
+
+[node name="player_containers" type="VBoxContainer" parent="worldNode"]
+unique_name_in_owner = true
+z_index = 10
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 2
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.216049
+anchor_right = 1.0
+anchor_bottom = 0.216049
+offset_left = -210.0
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "Server Running"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="server_holders" type="ScrollContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -208.0
+offset_top = -159.5
+offset_bottom = 159.5
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="server_container" type="VBoxContainer" parent="server_holders"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 2
+
+[node name="Label3" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.791667
+anchor_right = 0.5
+anchor_bottom = 0.791667
+offset_left = -105.0
+offset_top = -23.0
+offset_right = 105.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Weapon Drops (debug)"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="weapon_container" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.813
+anchor_right = 0.5
+anchor_bottom = 0.813
+offset_left = -104.0
+offset_top = 0.175964
+offset_right = 104.0
+offset_bottom = 121.176
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="drop_container" type="VBoxContainer" parent="weapon_container"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+script = ExtResource("2_sp56n")
+
+[connection signal="pressed" from="screen/VBoxContainer/confirm" to="." method="_on_confirm_pressed"]
+[connection signal="pressed" from="screen/VBoxContainer/reload" to="." method="_on_reload_pressed"]
+[connection signal="pressed" from="screen/VBoxContainer/spawn_gun" to="." method="_on_spawn_gun_pressed"]

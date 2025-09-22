@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://blsjfd3fnschd"]
+
+[ext_resource type="Script" path="res://entities/pickable weapon/ar_drop.gd" id="1_p3uku"]
+
+[node name="ar_drop" type="Label"]
+script = ExtResource("1_p3uku")

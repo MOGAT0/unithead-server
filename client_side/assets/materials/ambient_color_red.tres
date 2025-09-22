@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bc41nl0fpxnl1"]
+
+[resource]
+resource_name = "blue"
+cull_mode = 2
+albedo_color = Color(5, 0, 0, 1)
+emission = Color(0, 0.596268, 0.662928, 1)
+emission_energy_multiplier = 3.0
+distance_fade_mode = 2
+distance_fade_max_distance = 1.0

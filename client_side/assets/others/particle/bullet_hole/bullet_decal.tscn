@@ -1,0 +1,33 @@
+[gd_scene load_steps=7 format=3 uid="uid://bdy2o6hd802lp"]
+
+[ext_resource type="Script" path="res://assets/others/particle/bullet_hole/bullet_decal.gd" id="1_ilasu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qvx8o"]
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="Curve" id="Curve_lg5ua"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.818841, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -7.58241, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_tig6r"]
+curve = SubResource("Curve_lg5ua")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0vtan"]
+gravity = Vector3(0, 0, 0)
+scale_min = 0.1
+scale_max = 0.1
+scale_curve = SubResource("CurveTexture_tig6r")
+color = Color(0, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_s7nwa"]
+
+[node name="bullet_decal" type="GPUParticles3D"]
+material_override = SubResource("StandardMaterial3D_qvx8o")
+cast_shadow = 0
+amount = 1
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_0vtan")
+draw_pass_1 = SubResource("SphereMesh_s7nwa")
+script = ExtResource("1_ilasu")

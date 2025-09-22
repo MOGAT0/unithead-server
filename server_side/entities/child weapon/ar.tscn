@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dc1410iekwnis"]
+
+[ext_resource type="Script" path="res://entities/child weapon/ar.gd" id="1_rcj7r"]
+
+[node name="ar" type="Node"]
+script = ExtResource("1_rcj7r")

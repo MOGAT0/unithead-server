@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3 uid="uid://bbtocugt6vr2"]
+
+[ext_resource type="Script" path="res://entities/player/player.gd" id="1_gpowl"]
+[ext_resource type="Script" path="res://entities/player/damage_handler.gd" id="2_gh8y4"]
+[ext_resource type="Script" path="res://entities/player/gun_equiping_handler.gd" id="3_u8l4p"]
+[ext_resource type="Script" path="res://entities/player/animation_controller.gd" id="3_v1f57"]
+
+[node name="player" type="Button"]
+offset_right = 8.0
+offset_bottom = 23.0
+script = ExtResource("1_gpowl")
+
+[node name="damage_handler" type="Node" parent="."]
+script = ExtResource("2_gh8y4")
+
+[node name="gun_equiping_handler" type="Node" parent="."]
+script = ExtResource("3_u8l4p")
+
+[node name="body" type="Node" parent="."]
+
+[node name="Armature" type="Node" parent="body"]
+
+[node name="Skeleton3D" type="Node" parent="body/Armature"]
+
+[node name="weaponHolder" type="Node" parent="body/Armature/Skeleton3D"]
+unique_name_in_owner = true
+
+[node name="animations" type="Node" parent="."]
+
+[node name="animation_controller" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3_v1f57")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

@@ -1,0 +1,73 @@
+[gd_scene load_steps=7 format=3 uid="uid://02k01sny5vtg"]
+
+[ext_resource type="Shader" path="res://assets/materials/no_blur_text.gdshader" id="1_2p2ij"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u0o8v"]
+content_margin_left = 25.0
+content_margin_right = 25.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y65im"]
+shader = ExtResource("1_2p2ij")
+shader_parameter/glow_strenght = 2.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dhs20"]
+shader = ExtResource("1_2p2ij")
+shader_parameter/glow_strenght = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8lsos"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o1w3y"]
+shader = ExtResource("1_2p2ij")
+shader_parameter/glow_strenght = 2.0
+
+[node name="scores_panel" type="PanelContainer"]
+custom_minimum_size = Vector2(800, 80)
+anchors_preset = -1
+anchor_right = 0.417
+anchor_bottom = 0.074
+offset_right = -800.64
+offset_bottom = -79.92
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_u0o8v")
+
+[node name="container" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="player_name" type="Label" parent="container"]
+material = SubResource("ShaderMaterial_y65im")
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 25
+text = "PLAYER"
+vertical_alignment = 1
+
+[node name="kills" type="Label" parent="container"]
+material = SubResource("ShaderMaterial_dhs20")
+custom_minimum_size = Vector2(50, 80)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 25
+text = "Kills"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="container"]
+layout_mode = 2
+theme_override_constants/separation = 40
+theme_override_styles/separator = SubResource("StyleBoxFlat_8lsos")
+
+[node name="deaths" type="Label" parent="container"]
+material = SubResource("ShaderMaterial_o1w3y")
+custom_minimum_size = Vector2(85, 80)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 25
+text = "Deaths"
+horizontal_alignment = 1
+vertical_alignment = 1

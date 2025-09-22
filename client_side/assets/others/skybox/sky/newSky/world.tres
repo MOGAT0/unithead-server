@@ -1,0 +1,25 @@
+[gd_resource type="Environment" load_steps=4 format=3 uid="uid://5a7u7cnine75"]
+
+[ext_resource type="Texture2D" uid="uid://dii1c2dkuxi7p" path="res://assets/others/skybox/sky/industrial_sunset_puresky_4k.hdr" id="1_vvmdu"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_gljvm"]
+panorama = ExtResource("1_vvmdu")
+
+[sub_resource type="Sky" id="Sky_w2gbl"]
+sky_material = SubResource("PanoramaSkyMaterial_gljvm")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_w2gbl")
+reflected_light_source = 2
+tonemap_mode = 2
+tonemap_exposure = 0.3
+tonemap_white = 5.0
+glow_enabled = true
+glow_bloom = 0.1
+fog_light_color = Color(0.337255, 0.858824, 1, 1)
+fog_sky_affect = 0.0
+fog_height = -1024.0
+volumetric_fog_density = 0.01
+volumetric_fog_emission_energy = 0.0
+volumetric_fog_sky_affect = 0.01
